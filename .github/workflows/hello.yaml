@@ -4,6 +4,7 @@ name: GitHub Actions Learning
 env:
   APP_NAME: APIForge
   ENVIRONMENT: Development
+  DEMO_SECRET: ${{ secrets.DEMO_SECRET }}
 
 on:
   push:
@@ -36,7 +37,7 @@ jobs:
         
       - name: Github secret and variable
         run : |
-           echo "GIT secret: ${{ secrets.DEMO_SECRET }}""  
+           echo "GIT secret: $DEMO_SECRET"  
 
   system-info:
     needs: hello
