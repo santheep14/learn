@@ -19,13 +19,9 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up kubectl
-        uses: azure/setup-kubectl@v4
-
-      - name: Validate Deployment
+      - name: Validate Kubernetes manifests
         run: |
-          kubectl apply --dry-run=client --validate=false -f k8s/deployment.yaml
-
-      - name: Validate Service
-        run: |
-          kubectl apply --dry-run=client --validate=false -f k8s/service.yaml
+          docker run --rm \
+            -v "$PWD:/work" \
+            ghcr.io/yannh/kubeconform:latest \
+            -strict -summary /work/k8s/
