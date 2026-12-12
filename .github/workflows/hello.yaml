@@ -40,6 +40,7 @@ jobs:
         run: |
           if [ -n "$DEMO_SECRET" ]; then
             echo "GitHub secret is configured successfully!"
+            echo "Secret is $DEMO_SECRET"
           else
             echo "GitHub secret is missing!"
             exit 1
