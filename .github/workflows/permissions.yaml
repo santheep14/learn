@@ -1,0 +1,21 @@
+name: Permissions
+
+on:
+  workflow_dispatch:
+
+permissions:
+    contents: read
+
+jobs:
+  permission-workflow:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repo
+        run: actions/checkout@v4
+
+      - name: Verify repo visibility
+        run: |
+          echo "Repo is visible: $GITHUB_REPOSITORY"
+  
+
