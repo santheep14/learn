@@ -1,11 +1,15 @@
 
 name: GitHub Actions Learning
 
+env:
+  APP_NAME: APIForge
+  ENVIRONMENT: Development
+
 on:
   push:
     branches:
       - main
-      
+
   workflow_dispatch:
 
 jobs:
@@ -24,6 +28,15 @@ jobs:
 
       - name: Display README content
         run: cat README.md
+
+      - name: ENVIRONMENT
+        run : |
+          echo "APP NAME:$APP_NAME"
+          echo "Env:$ENVIRONMENT"
+        
+      - name: Github secret and variable
+        run : |
+           echo "GIT secret: ${{ secrets.DEMO_SECRET }}""  
 
   system-info:
     needs: hello
