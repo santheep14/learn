@@ -1,0 +1,31 @@
+
+name: Kubernetes CI
+
+on:
+  push:
+    branches:
+      - main
+    paths:
+      - 'k8s/**'
+      - '.github/workflows/kubernetes-ci.yaml'
+
+  workflow_dispatch:
+
+jobs:
+  validate-manifests:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up kubectl
+        uses: azure/setup-kubectl@v4
+
+      - name: Validate Deployment
+        run: |
+          kubectl apply --dry-run=client -f k8s/deployment.yaml
+
+      - name: Validate Service
+        run: |
+          kubectl apply --dry-run=client -f k8s/service.yaml
