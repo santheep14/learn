@@ -5,11 +5,7 @@ on:
   push:
     branches:
       - main
-
-  pull_request:
-    branches:
-      - main
-
+      
   workflow_dispatch:
 
 jobs:
@@ -17,11 +13,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Print greeting
-        run: echo "Hello from GitHub Actions"
+      - name: Checkout repository
+        uses: actions/checkout@v4
 
-      - name: Display date
-        run: date
+      - name: Display current directory
+        run: pwd
+
+      - name: Display repository files
+        run: ls -la
+
+      - name: Display README content
+        run: cat README.md
 
   system-info:
     needs: hello
