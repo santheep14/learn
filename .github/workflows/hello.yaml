@@ -6,8 +6,8 @@ name: GitHub Actions Contexts and Conditions
   #  branches:
  #     - main
 #      - develop
-
-workflow_dispatch:
+on:
+  workflow_dispatch:
 
 env:
   APP_NAME: APIForge
