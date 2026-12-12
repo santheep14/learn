@@ -1,8 +1,12 @@
 
-name: My First GitHub Actions Workflow
+name: GitHub Actions Learning
 
 on:
   push:
+    branches:
+      - main
+
+  pull_request:
     branches:
       - main
 
@@ -13,14 +17,19 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Print first message
-        run: echo "Hello GitHub Actions!"
+      - name: Print greeting
+        run: echo "Hello from GitHub Actions"
 
-      - name: Print second message
-        run: echo "My first automated workflow is running."
+      - name: Display date
+        run: date
+
+  system-info:
+    needs: hello
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Display operating system
+        run: uname -a
 
       - name: Display current directory
         run: pwd
-
-      - name: Display files
-        run: ls -la
