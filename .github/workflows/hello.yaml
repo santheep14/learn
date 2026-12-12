@@ -4,7 +4,6 @@ name: GitHub Actions Learning
 env:
   APP_NAME: APIForge
   ENVIRONMENT: Development
-  DEMO_SECRET: ${{ secrets.DEMO_SECRET }}
 
 on:
   push:
@@ -30,14 +29,21 @@ jobs:
       - name: Display README content
         run: cat README.md
 
-      - name: ENVIRONMENT
-        run : |
-          echo "APP NAME:$APP_NAME"
-          echo "Env:$ENVIRONMENT"
-        
-      - name: Github secret and variable
-        run : |
-           echo "GIT secret: $DEMO_SECRET"  
+      - name: Display environment variables
+        run: |
+          echo "APP NAME: $APP_NAME"
+          echo "Environment: $ENVIRONMENT"
+
+      - name: Verify GitHub secret
+        env:
+          DEMO_SECRET: ${{ secrets.DEMO_SECRET }}
+        run: |
+          if [ -n "$DEMO_SECRET" ]; then
+            echo "GitHub secret is configured successfully!"
+          else
+            echo "GitHub secret is missing!"
+            exit 1
+          fi
 
   system-info:
     needs: hello
