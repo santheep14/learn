@@ -1,0 +1,14 @@
+name: Reusable workflow
+
+on:
+  workflow_call:
+
+jobs:
+  commmon:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: reusable workflow
+        run: |
+          echo "I'm a resuable workflow"
+          echo "Please call me using workflow_call"
