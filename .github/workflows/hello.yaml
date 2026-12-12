@@ -1,0 +1,26 @@
+
+name: My First GitHub Actions Workflow
+
+on:
+  push:
+    branches:
+      - main
+
+  workflow_dispatch:
+
+jobs:
+  hello:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Print first message
+        run: echo "Hello GitHub Actions!"
+
+      - name: Print second message
+        run: echo "My first automated workflow is running."
+
+      - name: Display current directory
+        run: pwd
+
+      - name: Display files
+        run: ls -la
