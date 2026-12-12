@@ -5,22 +5,22 @@ on:
     branches:
       - main
 
-job:
+jobs:
   upload:
     runs-on: ubuntu-latest
 
-  steps:
-    - name: Upload-Artifact
-      run: |
-        mkdir reports
-        echo "Created artifact successfully" > reports/artifact.txt
-        echo "Status: Successful" >> reports/artifact.txt
+    steps:
+      - name: Upload-Artifact
+        run: |
+          mkdir reports
+          echo "Created artifact successfully" > reports/artifact.txt
+          echo "Status: Successful" >> reports/artifact.txt
 
-    - name: Upload-Report
-      uses: actions/upload-artifact@v4
-      with:
-        name: artifact
-        path: reports/
+      - name: Upload-Report
+        uses: actions/upload-artifact@v4
+        with:
+          name: artifact
+          path: reports/
 
   download:
     needs: upload
@@ -32,7 +32,7 @@ job:
         with:
           name: Artifact
           path: downloaded/
-        
+          
       - name: View artifact
         run: |
           cat downloaded/artifact.txt
