@@ -9,6 +9,8 @@ on:
       - 'docker-app/**'
       - 'k8s/**'
       - '.github/workflows/full-cicd.yml'
+      
+  workflow_dispatch:
 
 permissions:
   contents: read
