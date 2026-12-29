@@ -1,0 +1,30 @@
+
+name: Self Hosted Runner Test
+
+on:
+  workflow_dispatch:
+
+jobs:
+  test-runner:
+    runs-on: [self-hosted, Windows, X64]
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Check Windows runner
+        shell: powershell
+        run: |
+          Write-Host "Running on my Windows machine"
+
+      - name: Check Kubernetes context
+        shell: powershell
+        run: |
+          kubectl config current-context
+          kubectl get nodes
+
+      - name: Check deployments
+        shell: powershell
+        run: |
+          kubectl get deployments
+          kubectl get pods
